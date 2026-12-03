@@ -56,3 +56,27 @@ bash /Users/macbookair/Claude/ai-portfolio/deploy/uninstall.sh
 3. The included workflow deploys on every push to `main` and on a 30 minute cron.
 
 The cron runs `sync.py` inside the runner. Since `sync.py` reads local empire files, the cron run falls back to the committed `portfolio.json`. For true live data, run the launchd agent locally and commit `portfolio.json` regularly via a separate cron, or wire a webhook.
+
+## Watchdog
+
+`deploy/portfolio_watchdog.py` runs daily at 09:30 PHT via launchd agent
+`com.boss.ai-portfolio-watchdog`. It alerts Telegram through the canonical
+`cams_bot/config.json` when any of these go wrong:
+
+* autopush has failed 4 ticks in a row (an hour of dead pushes)
+* the GitHub Actions deploy workflow is not `active` (Pages `build_type` is
+  `workflow`, so that workflow is the ONLY deploy path)
+* the live `portfolio.json` is more than 24h behind the local one
+* the local sync is more than 24h old
+
+It is read only and fixes nothing. The one auto fix lives in `git_autopush.sh`,
+which clears a `.git/index.lock` older than 10 minutes when no git process in
+the repo is alive.
+
+### Why this exists
+
+The live site was frozen from 2026-08-07 to 2026-09-15 by two silent failures
+stacked on each other: a stale `.git/index.lock` killed every autopush from
+2026-08-20, and the deploy workflow was sitting at `disabled_manually` from
+2026-08-07. Neither one alerted anyone. Sync kept generating fresh data for
+26 days and every byte was discarded.

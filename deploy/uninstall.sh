@@ -1,6 +1,10 @@
 #!/bin/bash
 set -euo pipefail
-PLIST_DEST="$HOME/Library/LaunchAgents/com.boss.ai-portfolio-sync.plist"
-launchctl unload "$PLIST_DEST" 2>/dev/null || true
-rm -f "$PLIST_DEST"
-echo "ai-portfolio sync agent removed"
+LA_DIR="$HOME/Library/LaunchAgents"
+for label in com.boss.ai-portfolio-sync com.boss.ai-portfolio-autopush; do
+  dest="$LA_DIR/$label.plist"
+  launchctl unload "$dest" 2>/dev/null || true
+  rm -f "$dest"
+  echo "removed $label"
+done
+echo "ai-portfolio launchd agents uninstalled"

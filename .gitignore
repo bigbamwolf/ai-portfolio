@@ -3,3 +3,12 @@ deploy/sync.err
 .DS_Store
 __pycache__/
 *.pyc
+*.log
+*.err
+*.out
+*.bak*
+*.bak_*
+.venv/
+logs/
+.claude/
+keepalive_shots/

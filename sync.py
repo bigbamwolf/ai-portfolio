@@ -18,6 +18,22 @@ OUT = Path(__file__).parent / "portfolio.json"
 PHT = "Asia/Manila"
 
 
+
+REDACT = [
+    (re.compile(r"\bshop amb0[0-9]{3}\b"), "shop"),
+    (re.compile(r"\bamb0[0-9]{3}\b"), "[handle]"),
+    (re.compile(r",? ?VIN [A-HJ-NPR-Z0-9]{11,17}"), ""),
+    (re.compile(r"\bKNA[A-HJ-NPR-Z0-9]{10,14}\b"), "[vin]"),
+    (re.compile(r"\b0000[0-9]{9}\b"), "[acct]"),
+    (re.compile(r"\b[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]{3,5}\b"), "[tin]"),
+]
+
+
+def redact(text: str) -> str:
+    for rx, rep in REDACT:
+        text = rx.sub(rep, text)
+    return text
+
 def utcnow_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
@@ -756,7 +772,7 @@ def main() -> None:
         "tech_stack": TECH_STACK,
     }
 
-    OUT.write_text(json.dumps(data, indent=2, ensure_ascii=False))
+    OUT.write_text(redact(json.dumps(data, indent=2, ensure_ascii=False)))
     print(f"wrote {OUT}")
     print(f"  agents : {agent_count}")
     print(f"  regions: {wired_regions} wired, {empty_seats} empty seats")

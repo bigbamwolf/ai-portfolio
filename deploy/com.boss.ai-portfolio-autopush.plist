@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.boss.ai-portfolio-autopush</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/macbookair/Claude/ai-portfolio/git_autopush.sh</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/macbookair/Claude/ai-portfolio</string>
+
+    <key>StartInterval</key>
+    <integer>900</integer>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/macbookair/Claude/ai-portfolio/deploy/autopush.out</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/macbookair/Claude/ai-portfolio/deploy/autopush.err</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+        <key>HOME</key>
+        <string>/Users/macbookair</string>
+    </dict>
+</dict>
+</plist>
