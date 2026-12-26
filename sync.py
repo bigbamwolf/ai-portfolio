@@ -364,7 +364,7 @@ SHIPPED_SYSTEMS = [
     },
     {
         "title": "MARQUEE review cross poster",
-        "stack": "Python, Playwright, OMDb, PIL, Instagram",
+        "stack": "Python, Playwright, Letterboxd, PIL, Instagram",
         "ship": "Live",
         "tagline": "Harvests my film reviews off Facebook, enriches them with credits, resolves verified studio and streaming handles, renders branded cards and stages Instagram posts.",
         "metrics": ["Verified handle tagging only", "Queue and approve, never blind posts"],
@@ -610,7 +610,7 @@ TECH_STACK = [
     {"label": "Drive API", "kind": "data"},
     {"label": "Gmail API and IMAP", "kind": "data"},
     {"label": "Calendar API", "kind": "data"},
-    {"label": "OMDb API", "kind": "data"},
+    {"label": "Letterboxd film pages", "kind": "data"},
     {"label": "GitHub Pages", "kind": "deploy"},
     {"label": "Cloudflare", "kind": "deploy"},
     {"label": "PWA and Android TWA", "kind": "deploy"},
